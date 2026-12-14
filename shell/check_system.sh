@@ -60,7 +60,7 @@ while read -r usage mount; do
     if [ "$usage_pct" -ge "$DISK_THRESHOLD" ]; then
         alert "磁盘 ${mount} 使用率 ${usage_pct}% 超过阈值 ${DISK_THRESHOLD}%"
     fi
-done < <(df -P -x tmpfs -x devtmpfs -x squashfs | awk 'NR>1 {print $5, $6}')
+done < <(df -P -x tmpfs -x devtmpfs -x squashfs -x iso9660 | awk 'NR>1 {print $5, $6}')
 
 # 5. 进程存活
 check_process() {

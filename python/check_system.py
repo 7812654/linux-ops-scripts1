@@ -62,7 +62,7 @@ if mem.percent >= MEM_THRESHOLD:
 
 # 4. 磁盘
 log("[DISK] 各分区使用率:")
-skip_fs = {"tmpfs", "devtmpfs", "squashfs", "overlay"}
+skip_fs = {"tmpfs", "devtmpfs", "squashfs", "overlay", "iso9660"}
 for part in psutil.disk_partitions():
     if part.fstype in skip_fs:
         continue
